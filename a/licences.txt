@@ -1,0 +1,6 @@
+toukar.app - third-party material
+
+The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.
+https://creativecommons.org/licenses/by/3.0/
+
+Plus Jakarta Sans: SIL Open Font License 1.1, see jakarta-LICENSE.txt.

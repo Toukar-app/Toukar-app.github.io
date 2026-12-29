@@ -22,10 +22,14 @@
     flying = true;
     const now = new DOMMatrix(getComputedStyle(card).transform);
     const c = card.getBoundingClientRect();
+    // La photo se pose au-dessus du texte « Arrivée sur l'ordinateur », jamais dessus.
     const s = screen.getBoundingClientRect();
+    const top = s.top + screen.clientTop;
+    const room = screen.querySelector('span').getBoundingClientRect().top - top;
+    const gap = Math.max(8, room * 0.07);
     const x = now.e + (s.left + s.width / 2) - (c.left + c.width / 2);
-    const y = now.f + (s.top + s.height / 2 - 8) - (c.top + c.height / 2);
-    move(x, y, (s.height * 0.72) / card.offsetHeight, 620, 'cubic-bezier(.16,1.12,.3,1)');
+    const y = now.f + (top + room / 2) - (c.top + c.height / 2);
+    move(x, y, (room - gap * 2) / card.offsetHeight, 620, 'cubic-bezier(.16,1.12,.3,1)');
     setTimeout(() => demo.classList.add('landed'), calm ? 0 : 480);
     setTimeout(() => {
       demo.classList.remove('landed');
