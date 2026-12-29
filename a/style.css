@@ -155,6 +155,8 @@ footer :focus-visible, .private :focus-visible, .get :focus-visible, .end :focus
 .legal ul { padding-left: 22px; }
 .legal li { margin: 9px 0; }
 
+/* Au toucher : le lien se souligne pendant l'appui (sans voile, et sans rester souligné après). Pas les boutons ni le logo. */
+.top nav a:active, .langs a:active, .runs a:active, .cols div a:active, .base a:active, .tiles a:active b, .devices a:active b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 /* Survol : seulement avec une souris. Au doigt, ces effets resteraient collés après l'appui. */
 @media (hover: hover) and (pointer: fine) {
   .top nav a:hover { color: var(--ink); }
